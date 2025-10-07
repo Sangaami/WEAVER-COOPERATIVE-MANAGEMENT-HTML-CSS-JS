@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help & Contact - WeaveCare</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body {
+    background: url("images/weaver1.jpg") no-repeat center center/cover;
+    color: #251d1d;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+    
+
+  header.header {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 30, 60, 0.9);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  header img {
+    width: 60px;
+    height: auto;
+    margin-right: 15px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    padding: 25px 30px;
+    width: 450px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+  }
+
+  .card h3 {
+    color: #004aad;
+    margin-bottom: 15px;
+  }
+
+  a {
+    color: #004aad;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-form {
+    margin-top: 25px;
+  }
+
+  .input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border 0.2s ease;
+  }
+
+  .input:focus, textarea:focus {
+    border: 1px solid #004aad;
+    outline: none;
+  }
+
+  textarea {
+    resize: none;
+    height: 100px;
+  }
+
+  .btn.primary {
+    background: #004aad;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+  }
+
+  .btn.primary:hover {
+    background: #00357a;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .card {
+      width: 100%;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+<header class="header">
+  <img src="images/logo.png" alt="WeaveCare Logo">
+  <h1>Help & Contact</h1>
+  <div style="margin-left:auto">
+    <button class="btn secondary" onclick="window.location.href='index.html'">🏠 Home</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card-row">
+    <div class="card big">
+      <h3>📞 Contact Information</h3>
+      <p><strong>Email:</strong> <a href="mailto:weavercare@example.com">weavercare@example.com</a></p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Address:</strong> Weaver Cooperative Society, Your Town</p>
+
+      <div class="contact-form">
+        <h4>Send us a Message</h4>
+        <input type="text" class="input" placeholder="Your Name" required>
+        <input type="email" class="input" placeholder="Your Email" required>
+        <textarea placeholder="Your message..." required></textarea>
+        <button class="btn primary" type="submit" onclick="alert('Thank you for contacting WeaveCare!')">Send Message</button>
+      </div>
+    </div>
+
+    <div class="card big">
+      <h3>💡 Help & Guidance</h3>
+      <p>If you are a <strong>Manager</strong>, use the Manager account to add weavers, view production, and track attendance.</p>
+      <p>If you are a <strong>Weaver</strong>, your manager will add your profile — then you can log in, mark attendance, and record production.</p>
+      <p>If you are a <strong>Customer</strong>, you can browse available products and place orders easily.</p>
+      <hr>
+      <p class="small"><strong>Sample Logins:</strong><br>
+        Manager → <em>manager / mgr123</em><br>
+        Weaver → <em>weaver / weave123</em><br>
+        Customer → <em>customer / cust123</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">© 2025 WeaveCare Cooperative | Empowering Local Artisans 🧵</div>
+</main>
+</body>
+</html>

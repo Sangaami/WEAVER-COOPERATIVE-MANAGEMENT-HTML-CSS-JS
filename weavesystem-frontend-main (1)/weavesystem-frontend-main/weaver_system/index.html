@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeaveCare - Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+  /* ------------------------------
+     🌟 Modern MNC-Level Styling
+  ------------------------------ */
+
+  body.login-body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: url("images/weaver1.jpg") no-repeat center center/cover;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .overlay-gradient {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+
+  .login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    padding: 40px 35px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    margin-top: 30px;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .logo-small {
+    width: 130px;
+    height: auto;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  h2 {
+    margin-top: 10px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .small {
+    font-size: 14px;
+    color: #ddd;
+  }
+
+  ul.small {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+
+  .input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .input:focus {
+    border-color: #00bfff;
+    box-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+  }
+
+  /* Modern dropdown styling */
+  select.input {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff; /* Text color inside select */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+  }
+
+  option {
+    background: #1e1e2f;
+    color: #ffffff;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, #00bfff, #007bff);
+    color: white;
+  }
+
+  .btn.primary:hover {
+    background: linear-gradient(135deg, #009acd, #0056b3);
+    transform: scale(1.02);
+  }
+
+  .btn.secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  .btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  #loginMsg {
+    margin-top: 10px;
+    color: #ffb400;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .logo-small {
+      width: 90px;
+    }
+  }
+</style>
+</head>
+
+<body class="login-body">
+<div class="overlay-gradient"></div>
+
+<div class="login-container">
+  <div class="login-card glass">
+    <img src="images/logo.png" alt="WeaveCare Logo" class="logo-small">
+    <h2>Welcome to WeaveCare</h2>
+    <p class="small">Use demo credentials:</p>
+    <ul class="small">
+      <li><strong>Manager:</strong> manager / mgr123</li>
+      <li><strong>Weaver:</strong> weaver / weave123</li>
+      <li><strong>Customer:</strong> customer / cust123</li>
+    </ul>
+
+    <form onsubmit="login(event)">
+      <select id="role" class="input" required>
+        <option value="manager">Manager</option>
+        <option value="weaver">Weaver</option>
+        <option value="customer">Customer</option>
+      </select>
+      <input id="username" class="input" placeholder="Username" required>
+      <input id="password" class="input" placeholder="Password" type="password" required>
+      <button class="btn primary" type="submit">Login</button>
+      <button type="button" class="btn secondary" onclick="window.location.href='help.html'">Help / Contact</button>
+      <p id="loginMsg" class="small"></p>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2025 WeaveCare Cooperative | Empowering Local Artisans ✨</p>
+</footer>
+
+<script>
+  function login(event) {
+    event.preventDefault();
+    const role = document.getElementById('role').value;
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const msg = document.getElementById('loginMsg');
+
+    const credentials = {
+      manager: { user: 'manager', pass: 'mgr123', page: 'manager.html' },
+      weaver: { user: 'weaver', pass: 'weave123', page: 'weaver.html' },
+      customer: { user: 'customer', pass: 'cust123', page: 'customer.html' }
+    };
+
+    if (username === credentials[role].user && password === credentials[role].pass) {
+      msg.textContent = "✅ Login successful! Redirecting...";
+      msg.style.color = "#90ee90";
+      setTimeout(() => window.location.href = credentials[role].page, 1200);
+    } else {
+      msg.textContent = "❌ Invalid credentials. Try again.";
+      msg.style.color = "#ff7b7b";
+    }
+  }
+</script>
+</body>
+</html>
